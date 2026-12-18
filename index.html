@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f3ee" />
+    <meta name="description" content="Обмен вещами между соседями — отдавайте ненужное и находите полезное рядом." />
+    <title>Соседи — обмен вещами</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Соседи — на главную">
+          <span class="brand-mark">с.</span>
+          <span>соседи<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="topnav" aria-label="Навигация">
+          <a href="#items-section">Объявления</a>
+          <a href="#requests-section">Заявки</a>
+        </nav>
+        <button class="server-toggle" id="server-toggle" type="button" aria-expanded="false">
+          <span class="connection-dot" id="connection-dot"></span>
+          <span id="server-label">Настроить сервер</span>
+          <span aria-hidden="true">⌄</span>
+        </button>
+      </header>
+
+      <section class="server-panel" id="server-panel" hidden>
+        <form id="server-form" class="server-form">
+          <div>
+            <label for="server-url">Адрес сервера API</label>
+            <p class="muted small">Например: http://127.0.0.1:8000</p>
+          </div>
+          <input id="server-url" name="serverUrl" type="url" placeholder="http://127.0.0.1:8000" required />
+          <button class="button button-dark" type="submit">Сохранить</button>
+        </form>
+      </section>
+
+      <main id="top">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> СОСЕДСКИЙ ОБМЕН</p>
+            <h1>Хорошие вещи<br />не должны <em>пропадать.</em></h1>
+            <p class="hero-text">Отдавайте то, чем больше не пользуетесь. Находите нужное рядом. Просто договоритесь с соседями.</p>
+            <a class="button button-dark hero-button" href="#create-section">Разместить вещь <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-art" aria-label="Иллюстрация коробки с вещами" role="img">
+            <div class="sun-shape"></div>
+            <div class="art-circle circle-one"></div>
+            <div class="art-circle circle-two"></div>
+            <div class="plant plant-left"><i></i><i></i><i></i></div>
+            <div class="box-illustration">
+              <div class="box-flap flap-left"></div><div class="box-flap flap-right"></div>
+              <div class="box-front"><span>поделись<br />хорошим</span></div>
+              <div class="box-side"></div>
+            </div>
+            <div class="book book-one"></div><div class="book book-two"></div>
+            <div class="art-tag">↗ вещи находят новых хозяев</div>
+          </div>
+        </section>
+
+        <section class="stats-strip" aria-label="О проекте">
+          <div><strong>01</strong><span>Размести вещь</span></div>
+          <div><strong>02</strong><span>Получи заявку</span></div>
+          <div><strong>03</strong><span>Договорись и обменяйся</span></div>
+          <p>Меньше лишнего. Больше соседства.</p>
+        </section>
+
+        <section class="content-section" id="create-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">ЕСТЬ ЧТО ПРЕДЛОЖИТЬ?</p><h2>Добавить объявление</h2></div>
+            <p class="section-note">Дайте хорошей вещи<br />вторую жизнь.</p>
+          </div>
+          <form id="item-form" class="item-form panel">
+            <label class="field field-wide">Название вещи<input name="title" required minlength="2" maxlength="120" placeholder="Например, настольная лампа" /></label>
+            <label class="field">Категория<select name="category" required>
+              <option value="">Выберите категорию</option><option>Дом и быт</option><option>Книги</option><option>Одежда</option><option>Детское</option><option>Электроника</option><option>Спорт и отдых</option><option>Другое</option>
+            </select></label>
+            <label class="field">Состояние<select name="condition" required>
+              <option value="">Выберите состояние</option><option>Новое</option><option>Отличное</option><option>Хорошее</option><option>Есть следы использования</option>
+            </select></label>
+            <label class="field">Ваше имя<input name="owner_name" required minlength="2" maxlength="80" placeholder="Как к вам обращаться" /></label>
+            <label class="field field-wide">Описание<textarea name="description" rows="3" maxlength="2000" placeholder="Расскажите о вещи, её особенностях и где удобно встретиться"></textarea></label>
+            <div class="form-footer"><p class="muted small">Публикуя объявление, вы соглашаетесь договориться об обмене напрямую.</p><button class="button button-accent" type="submit">Опубликовать <span aria-hidden="true">↗</span></button></div>
+          </form>
+        </section>
+
+        <section class="content-section" id="items-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">УЖЕ ДЕЛЯТСЯ</p><h2>Вещи по соседству</h2></div>
+            <button class="text-button" id="refresh-button" type="button">Обновить список ↻</button>
+          </div>
+          <form id="filter-form" class="filters">
+            <label class="search-field"><span aria-hidden="true">⌕</span><input name="search" placeholder="Что ищем?" aria-label="Поиск по объявлениям" /></label>
+            <select name="category" aria-label="Категория"><option value="">Все категории</option><option>Дом и быт</option><option>Книги</option><option>Одежда</option><option>Детское</option><option>Электроника</option><option>Спорт и отдых</option><option>Другое</option></select>
+            <select name="status" aria-label="Статус"><option value="">Все статусы</option><option value="available">Доступно</option><option value="reserved">Обмен согласован</option><option value="exchanged">Обмен завершён</option></select>
+            <button class="button button-outline" type="submit">Найти</button>
+          </form>
+          <div id="items-list" class="items-grid" aria-live="polite"><div class="empty-state">Загружаем объявления…</div></div>
+        </section>
+
+        <section class="content-section requests-section" id="requests-section">
+          <div class="section-heading">
+            <div><p class="eyebrow">ДВИЖЕНИЕ ВЕЩЕЙ</p><h2>Заявки на обмен</h2></div>
+            <button class="text-button" id="refresh-requests" type="button">Обновить заявки ↻</button>
+          </div>
+          <div id="requests-list" class="requests-list" aria-live="polite"><div class="empty-state">Загружаем заявки…</div></div>
+        </section>
+      </main>
+
+      <footer class="footer"><a class="brand footer-brand" href="#top"><span class="brand-mark">с.</span><span>соседи<span class="brand-dot">.</span></span></a><p>Обмен вещами начинается с добрососедства.</p><a href="#top">Наверх ↑</a></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
